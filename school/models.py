@@ -1,7 +1,5 @@
 from django.db import models
 
-# Create your models here.
-
 class Subject(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
@@ -28,18 +26,19 @@ class SchoolClass(models.Model):
 class Student(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
-
     school_class = models.ForeignKey(SchoolClass, on_delete=models.CASCADE)
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
 
 class Schedule(models.Model):
-    DAY_CHOICES = [('Monday', 'Понеділок'),
-                   ('Tuesday', 'Вівторок'),
-                   ('Wednesday', 'Середа'),
-                   ('Thursday', 'Четверг'),
-                   ('Friday', "П'ятниця"),]
+    DAY_CHOICES = [
+        ('Monday', 'Понеділок'),
+        ('Tuesday', 'Вівторок'),
+        ('Wednesday', 'Середа'),
+        ('Thursday', 'Четвер'),
+        ('Friday', 'Пʼятниця'),
+    ]
 
     day = models.CharField(max_length=20, choices=DAY_CHOICES)
     start_time = models.TimeField()
@@ -58,4 +57,4 @@ class Grade(models.Model):
     date = models.DateField()
 
     def __str__(self):
-        return f"{self.student} - {self.subject} - {self.grade}"
+        return f"{self.student} - {self.subject}: {self.grade}"
